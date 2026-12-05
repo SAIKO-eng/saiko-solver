@@ -24,7 +24,10 @@ use discord_cdp_launch_core::is_discord_auxiliary_page;
 
 const QUEST_HOME_URL: &str = "https://discord.com/quest-home";
 const QUEST_HOME_DETOUR_URL: &str = "https://discord.com/store";
-const QUEST_WARMUP_NAV_TIMEOUT_SECS: u64 = 20;
+// The in-app warmup JS can legitimately take ~19s when every navigation
+// method has to time out before a later one succeeds; 20s was tight enough
+// that slow-but-working runs were killed mid-flight.
+const QUEST_WARMUP_NAV_TIMEOUT_SECS: u64 = 40;
 const QUEST_WARMUP_DWELL_MS: u64 = 1000;
 const QUEST_WARMUP_RESTORE_SETTLE_MS: u64 = 500;
 const CDP_CLEANUP_ATTEMPTS: u32 = 5;
@@ -1774,7 +1777,7 @@ async fn cdp_warmup_quest_route(port: u16) {
                     LogLevel::Warn,
                     LogCategory::TokenExtraction,
                     &format!(
-                        "CDP quest route warmup SPA attempt failed (stage={}, error={}, details={:?}); falling back to Page.navigate",
+                        "CDP quest route warmup SPA attempt failed (stage={}, error={}, details={:?})",
                         parsed.get("stage").and_then(|value| value.as_str()).unwrap_or("unknown"),
                         parsed.get("error").and_then(|value| value.as_str()).unwrap_or("unknown"),
                         parsed.get("details")
@@ -1797,60 +1800,27 @@ async fn cdp_warmup_quest_route(port: u16) {
             log(
                 LogLevel::Warn,
                 LogCategory::TokenExtraction,
-                &format!("CDP quest route warmup SPA attempt failed to execute: {}; falling back to Page.navigate", err),
+                &format!(
+                    "CDP quest route warmup SPA attempt failed to execute: {}",
+                    err
+                ),
                 None,
             );
         }
     }
 
-    if let Err(err) = cdp_client::navigate_primary_discord_target(
-        port,
-        &plan.warmup_url,
-        QUEST_WARMUP_NAV_TIMEOUT_SECS,
-    )
-    .await
-    {
-        log(
-            LogLevel::Warn,
-            LogCategory::TokenExtraction,
-            &format!(
-                "CDP quest route warmup failed while navigating to {}: {}",
-                plan.warmup_url, err
-            ),
-            None,
-        );
-        return;
-    }
-
-    sleep(Duration::from_millis(QUEST_WARMUP_DWELL_MS)).await;
-
-    if let Err(err) = cdp_client::navigate_primary_discord_target(
-        port,
-        &plan.restore_url,
-        QUEST_WARMUP_NAV_TIMEOUT_SECS,
-    )
-    .await
-    {
-        log(
-            LogLevel::Warn,
-            LogCategory::TokenExtraction,
-            &format!(
-                "CDP quest route warmup failed while restoring {}: {}",
-                plan.restore_url, err
-            ),
-            None,
-        );
-        return;
-    }
-
-    sleep(Duration::from_millis(QUEST_WARMUP_RESTORE_SETTLE_MS)).await;
-
+    // A full CDP navigation here (Page.navigate) reloads the Discord
+    // renderer and drops any active voice connection, so a failed in-app
+    // warmup now skips navigation entirely: the quest proceeds without the
+    // route warmup instead of disconnecting the user from voice. If the quest
+    // later reports missing quest modules, opening /quest-home manually warms
+    // the route (the warmup is skipped when the client is already there).
     log(
-        LogLevel::Info,
+        LogLevel::Warn,
         LogCategory::TokenExtraction,
         &format!(
-            "CDP quest route warmup completed via {} and restored to {}",
-            plan.warmup_url, plan.restore_url
+            "CDP quest route warmup skipped: in-app navigation failed; not reloading the Discord client because that would drop the active voice connection. The quest continues without route warmup — open {} manually if it reports missing quest modules.",
+            plan.warmup_url
         ),
         None,
     );

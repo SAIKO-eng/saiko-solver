@@ -428,6 +428,9 @@ fn guard_document(code: &str, generation: &str) -> String {
         serde_json::to_string(generation).unwrap(), code.trim().trim_end_matches(';'))
 }
 
+// Kept as a manual fallback helper; the quest warmup no longer calls it
+// because a full navigation reloads the Discord client and drops voice.
+#[allow(dead_code)]
 pub async fn navigate_primary_discord_target(
     port: u16,
     url: &str,
