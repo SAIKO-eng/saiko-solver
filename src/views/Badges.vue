@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Gamepad2, RefreshCw } from 'lucide-vue-next'
 import { getBadgeOverview, type BadgeOverview, type ProfileBadge } from '@/api/badges'
+import SciencePlaytimePanel from '@/components/SciencePlaytimePanel.vue'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { navigateToTab } from '@/utils/navigate'
@@ -492,5 +493,7 @@ onMounted(load)
         {{ t('badges.api_note') }}
       </p>
     </template>
+
+    <SciencePlaytimePanel />
   </div>
 </template>

@@ -2535,7 +2535,13 @@ pub fn run() {
             runtime_identity::get_runtime_identity_audit,
             science_spoof::start_science_playtime,
             science_spoof::get_science_playtime_status,
-            science_spoof::cancel_science_playtime
+            science_spoof::cancel_science_playtime,
+            science_spoof::get_science_playtime_config,
+            science_spoof::set_science_cookie,
+            science_spoof::set_science_fingerprint,
+            science_spoof::generate_science_fingerprint,
+            science_spoof::refresh_science_auth,
+            science_spoof::reset_science_used_games
         ])
         .on_window_event(|_window, event| {
             if let tauri::WindowEvent::Destroyed = event {

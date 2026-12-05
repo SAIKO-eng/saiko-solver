@@ -7,7 +7,6 @@ import AboutSettings from '@/components/settings/AboutSettings.vue'
 import DiagnosticsSettings from '@/components/settings/DiagnosticsSettings.vue'
 import DiscordIntegrationSettings from '@/components/settings/DiscordIntegrationSettings.vue'
 import QuestBehaviorSettings from '@/components/settings/QuestBehaviorSettings.vue'
-import SciencePlaytimePanel from '@/components/SciencePlaytimePanel.vue'
 import SettingsNav from '@/components/settings/SettingsNav.vue'
 import SettingsOverview from '@/components/settings/SettingsOverview.vue'
 import { useSettingsNavigation } from '@/composables/useSettingsNavigation'
@@ -54,7 +53,6 @@ onMounted(() => {
         <DiagnosticsSettings v-else-if="selectedSection === 'diagnostics'" />
         <div v-else-if="selectedSection === 'advanced'" class="space-y-5">
           <AdvancedSettings />
-          <SciencePlaytimePanel />
         </div>
         <AboutSettings
           v-else
