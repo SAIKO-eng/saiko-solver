@@ -1115,7 +1115,8 @@ impl DiscordApiClient {
 
         println!("Requesting detectable games and apps lists...");
 
-        // Helper to fetch a single URL
+        // Helper to fetch a single URL. HTTP and parse failures surface as
+        // errors so a fully failed fetch never masquerades as an empty list.
         let fetch_list = |url: String| async move {
             println!("Requesting: {}", url);
             let response = self
@@ -1127,10 +1128,8 @@ impl DiscordApiClient {
             if !response.status().is_success() {
                 let status = response.status();
                 let body = response.text().await.unwrap_or_default();
-                // Don't fail the whole process if one list fails, just return empty?
-                // For now, let's log error and return empty vector to be robust
                 println!("Failed to fetch list from {}: {} - {}", url, status, body);
-                return Ok(Vec::<DetectableGame>::new());
+                anyhow::bail!("Failed to fetch list from {}: {} - {}", url, status, body);
             }
 
             let list: Vec<DetectableGame> = response
@@ -1143,6 +1142,19 @@ impl DiscordApiClient {
 
         // Fetch both concurrently
         let (games_res, apps_res) = tokio::join!(fetch_list(games_url), fetch_list(apps_url));
+
+        // Both lists failing means the detectable database is unreachable
+        // (network failure, rate limit, or a changed endpoint). Surface a real
+        // error instead of an empty vector: silently returning [] here used to
+        // read as "Game not found in Discord's detectable list" for every
+        // quest and as an empty Game Simulator list.
+        if let (Err(games_err), Err(apps_err)) = (&games_res, &apps_res) {
+            anyhow::bail!(
+                "Detectable games list unavailable (games: {}; non-games: {})",
+                games_err,
+                apps_err
+            );
+        }
 
         let mut all_items = Vec::new();
 

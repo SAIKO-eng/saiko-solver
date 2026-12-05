@@ -63,7 +63,9 @@ async function loadGames(force = false) {
   try {
     games.value = await store.getDetectableGames(force)
   } catch (e) {
-    error.value = e as string
+    // Tauri rejects with a string, the web dispatcher with an Error — render
+    // the message in both cases instead of "[object Object]"/"{}".
+    error.value = e instanceof Error ? e.message : String(e)
   } finally {
     loading.value = false
     refreshing.value = false

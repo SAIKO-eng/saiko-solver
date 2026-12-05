@@ -839,8 +839,15 @@ export const useQuestsStore = defineStore('quests', () => {
         // Simulate mode - original behavior
         // 2. Fetch detectable games to find executable name
         // Use cached list if available
-        const gamesList = await getDetectableGames()
-        const game = gamesList.find(g => g.id === appId)
+        let gamesList = await getDetectableGames()
+        let game = gamesList.find(g => g.id === appId)
+        if (!game) {
+          // The cached list can be stale or incomplete — refetch once before
+          // giving up so a transient fetch problem doesn't read as
+          // "game missing from Discord's detectable list".
+          gamesList = await getDetectableGames(true)
+          game = gamesList.find(g => g.id === appId)
+        }
         if (!game) throw new Error(`Game not found in Discord's detectable list (AppID: ${appId})`)
 
         // Resolve a platform-compatible executable. On Windows/macOS this stays
