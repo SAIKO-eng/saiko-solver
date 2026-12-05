@@ -128,14 +128,12 @@ jobs:
         if: matrix.platform == 'windows-latest'
         shell: pwsh
         env:
-          CDP_TARGET: ${{ matrix.cdp_target }}
           BUILD_VERSION: ${{ steps.version.outputs.value }}
         run: |
           $portableDir = 'build/windows-portable'
           New-Item -ItemType Directory -Force -Path $portableDir | Out-Null
-          Copy-Item 'target/release/discord-quest-helper.exe' "$portableDir/discord-quest-helper.exe"
-          Copy-Item "src-tauri/binaries/waybridge-$env:CDP_TARGET.exe" "$portableDir/waybridge.exe"
-          Compress-Archive -Path "$portableDir/*" -DestinationPath "build/discord-quest-helper-Windows-x64-$env:BUILD_VERSION-portable.zip" -Force
+          Copy-Item 'target/release/saiko-solver.exe' "$portableDir/saiko-solver.exe"
+          Compress-Archive -Path "$portableDir/*" -DestinationPath "build/saiko-solver-Windows-x64-$env:BUILD_VERSION-portable.zip" -Force
 
       - name: Stage macOS app bundle with permissions
         if: matrix.platform == 'macos-15'
@@ -180,7 +178,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: test-windows-portable-${{ steps.version.outputs.value }}-${{ github.run_id }}
-          path: build/discord-quest-helper-Windows-x64-${{ steps.version.outputs.value }}-portable.zip
+          path: build/saiko-solver-Windows-x64-${{ steps.version.outputs.value }}-portable.zip
           if-no-files-found: error
 
       - name: Upload Windows MSI installer
