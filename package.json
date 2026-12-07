@@ -1,13 +1,15 @@
 {
   "name": "saiko-solver",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.18.0",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
+    "build:web": "vue-tsc && vite build --config vite.web.config.ts",
     "preview": "vite preview",
+    "preview:web": "vite preview --config vite.web.config.ts",
     "tauri": "tauri",
     "tauri:dev": "pnpm run sync-version && pnpm run build:runner && pnpm run build:cdp-launcher && node scripts/run-tauri-dev.js",
     "tauri:build": "pnpm run sync-version && pnpm run build:runner && pnpm run build:cdp-launcher && tauri build",
