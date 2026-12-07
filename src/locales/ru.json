@@ -21,6 +21,7 @@
     "enter_token": "Введите Discord токен",
     "manual_login_title": "Вход с помощью токена Discord",
     "manual_login_desc": "Вставьте токен Discord. Он остаётся в этом браузере и отправляется только в Discord.",
+    "manual_login_desc_native": "Вставьте токен Discord. Он остаётся на этом устройстве и отправляется только в Discord.",
     "vault_unlock_title": "Разблокировать сохранённый аккаунт",
     "vault_unlock_desc": "Введите пароль, который вы выбрали для расшифровки токена, сохранённого на этом устройстве.",
     "vault_passphrase_placeholder": "Пароль",

@@ -21,6 +21,7 @@
     "enter_token": "輸入您的 Discord Token",
     "manual_login_title": "使用你的 Discord 令牌登入",
     "manual_login_desc": "貼上你的 Discord 令牌。它只會留在這個瀏覽器，並僅傳送給 Discord。",
+    "manual_login_desc_native": "貼上你的 Discord 令牌。它只會留在這台裝置，並僅傳送給 Discord。",
     "vault_unlock_title": "解鎖已儲存的帳號",
     "vault_unlock_desc": "輸入你選擇用來解密此裝置上已儲存令牌的通關密語。",
     "vault_passphrase_placeholder": "通關密語",

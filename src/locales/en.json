@@ -25,6 +25,7 @@
     "enter_token": "Enter your Discord Token",
     "manual_login_title": "Log in with your Discord token",
     "manual_login_desc": "Paste your Discord token. It stays in this browser and is sent only to Discord.",
+    "manual_login_desc_native": "Paste your Discord token. It stays on this device and is sent only to Discord.",
     "vault_unlock_title": "Unlock your saved account",
     "vault_unlock_desc": "Enter the passphrase you chose to decrypt the token saved on this device.",
     "vault_passphrase_placeholder": "Passphrase",

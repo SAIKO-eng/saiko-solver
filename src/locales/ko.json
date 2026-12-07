@@ -21,6 +21,7 @@
     "enter_token": "Discord 토큰을 입력하세요",
     "manual_login_title": "Discord토큰으로 로그인",
     "manual_login_desc": "Discord토큰을 붙여넣으세요. 토큰은 이 브라우저에만남고 Discord 외에는 전송되지 않습니다.",
+    "manual_login_desc_native": "Discord 토큰을 붙여넣으세요. 토큰은 이 기기에 머무르며 Discord로만 전송됩니다.",
     "vault_unlock_title": "저장된 계정 잠금 해제",
     "vault_unlock_desc": "이 기기에 저장된토큰을 복호화하기 위해 선택한 암호 문구를 입력하세요.",
     "vault_passphrase_placeholder": "암호 문구",

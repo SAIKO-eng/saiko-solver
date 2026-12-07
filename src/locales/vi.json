@@ -21,6 +21,7 @@
     "enter_token": "Nhập Discord Token của bạn",
     "manual_login_title": "Đăng nhập bằng token Discord của bạn",
     "manual_login_desc": "Dán token Discord của bạn. Token ở lại trong trình duyệt này và chỉ được gửi tới Discord.",
+    "manual_login_desc_native": "Dán token Discord của bạn. Token ở lại trên thiết bị này và chỉ được gửi tới Discord.",
     "vault_unlock_title": "Mở khóa tài khoản đã lưu",
     "vault_unlock_desc": "Nhập cụm mật khẩu bạn đã chọn để giải mã token lưu trên thiết bị này.",
     "vault_passphrase_placeholder": "Cụm mật khẩu",

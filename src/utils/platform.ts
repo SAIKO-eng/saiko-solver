@@ -34,3 +34,20 @@ export function isWebPlatform(): boolean {
   if (typeof window === 'undefined') return false
   return !('__TAURI_INTERNALS__' in window)
 }
+
+/**
+ * Whether a local Discord client exists on this host.
+ *
+ * Automatic token extraction reads Discord's local database and CDP login
+ * attaches to a running desktop process. The browser build has no client at
+ * all, and Android has no desktop client to attach to — the backend reports
+ * `token_auto_detection: manual_only` and `cdp_launcher: false` for both — so
+ * on those platforms manual token entry is the *primary* method rather than an
+ * advanced fallback, and the UI must present it that way.
+ *
+ * Pure and synchronous: the user agent and build stamp never change while the
+ * app is running, so callers can read it once instead of computing a ref.
+ */
+export function hasLocalDiscordClient(): boolean {
+  return !isWebPlatform() && !isMobilePlatform()
+}

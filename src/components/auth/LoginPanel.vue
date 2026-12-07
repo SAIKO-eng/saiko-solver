@@ -2,7 +2,8 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { asset } from '@/utils/asset'
-import { isWebPlatform } from '@/utils/platform'
+import { hasLocalDiscordClient, isWebPlatform } from '@/utils/platform'
+import { manualLoginCopy } from '@/utils/loginCopy'
 import {
   deleteSavedToken,
   hasSavedToken,
@@ -76,11 +77,22 @@ const authStore = useAuthStore()
 const questsStore = useQuestsStore()
 const clients = useDesktopClientState()
 
-/** The browser build has no local Discord client, so only token entry applies. */
+/**
+ * Whether a local Discord client exists on this host. Automatic extraction and
+ * CDP login both need one, so the browser build *and* Android fall back to
+ * manual token entry as their primary method.
+ */
+const hasLocalClient = hasLocalDiscordClient()
+// The token vault is a browser-only feature (see `src/utils/tokenVault.ts`).
 const isWeb = isWebPlatform()
+// Title/description for the manual token form; differs by whether a local
+// client exists and whether the token is held by a browser or by the app.
+const manualCopy = manualLoginCopy()
 const minPassphrase = minPassphraseLength()
 
-const manualExpanded = ref(isWeb && !hasSavedToken())
+// Without a local client there is no automatic method to lead with, so the
+// manual form opens straight away instead of hiding behind a disclosure.
+const manualExpanded = ref(!hasLocalClient && !hasSavedToken())
 const manualTokenInput = ref('')
 const rememberToken = ref(false)
 const savePassphrase = ref('')
@@ -111,13 +123,16 @@ let stopCdpPolling: (() => void) | null = null
 let accountViewTransitionRevision = 0
 
 const showAutoDetect = computed(() => {
+  // Extraction reads Discord's local database, so it needs a local client even
+  // if the capability descriptor failed to load.
+  if (!hasLocalClient) return false
   if (!questsStore.platformCapabilitiesReady) return false
   const level = questsStore.platformCapabilities?.tokenAutoDetection
   return level !== 'manual_only' && level !== 'unavailable'
 })
 
-/** The CDP card needs a local Discord client, which the browser build lacks. */
-const showCdpCard = computed(() => !isWeb)
+/** The CDP card needs a local desktop client, which the browser and Android lack. */
+const showCdpCard = computed(() => hasLocalClient)
 const showLoginMethods = computed(() => showAutoDetect.value || showCdpCard.value)
 
 /** The manual form is only valid when the remembered passphrase is long enough. */
@@ -680,8 +695,8 @@ function handleVisibilityChange() {
 }
 
 onMounted(() => {
-  // The browser build has no local Discord client to poll for.
-  if (isWeb) return
+  // Nothing to poll without a local Discord client (browser build, Android).
+  if (!hasLocalClient) return
   pollCdpIfNeeded()
   void refreshDesktopClients()
   void clients.migrateLegacySelection(questsStore.cdpPort, questsStore.desktopClient)
@@ -884,9 +899,9 @@ watch(() => questsStore.cdpPort, () => {
                 <KeyRound class="h-5 w-5" />
               </span>
               <span class="min-w-0">
-                <span class="block font-semibold">{{ isWeb ? t('auth.manual_login_title') : t('settings.advanced_login_method') }}</span>
+                <span class="block font-semibold">{{ t(manualCopy.titleKey) }}</span>
                 <span class="mt-1 block max-w-md text-sm leading-5 text-muted-foreground">
-                  {{ isWeb ? t('auth.manual_login_desc') : t('settings.advanced_login_desc') }}
+                  {{ t(manualCopy.descKey) }}
                 </span>
               </span>
             </span>

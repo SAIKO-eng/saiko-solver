@@ -21,6 +21,7 @@
     "enter_token": "Discord Token'inizi girin",
     "manual_login_title": "Discord jetonunuzla giriş yapın",
     "manual_login_desc": "Discord jetonunuzu yapıştırın. Bu tarayıcıda kalır ve yalnızca Discord’a gönderilir.",
+    "manual_login_desc_native": "Discord token’ınızı yapıştırın. Bu cihazda kalır ve yalnızca Discord’a gönderilir.",
     "vault_unlock_title": "Kayıtlı hesabınızın kilidini açın",
     "vault_unlock_desc": "Bu cihazda kayıtlı jetonu çözmek için seçtiğiniz parola ifadesini girin.",
     "vault_passphrase_placeholder": "Parola ifadesi",

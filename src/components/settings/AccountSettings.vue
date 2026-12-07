@@ -5,7 +5,8 @@ import { useI18n } from 'vue-i18n'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useAuthStore } from '@/stores/auth'
-import { isWebPlatform } from '@/utils/platform'
+import { hasLocalDiscordClient, isWebPlatform } from '@/utils/platform'
+import { manualLoginCopy } from '@/utils/loginCopy'
 import AdvancedDisclosure from './AdvancedDisclosure.vue'
 import SettingsSectionCard from './SettingsSectionCard.vue'
 import SettingsStatusPanel from './SettingsStatusPanel.vue'
@@ -14,9 +15,12 @@ import { settingToneClass } from './settingTones'
 const { t } = useI18n()
 const authStore = useAuthStore()
 
-// Automatic token extraction needs Discord's local database, which the browser
-// build cannot read; only manual entry applies there.
+// Automatic token extraction and CDP both need a local Discord client, so the
+// browser build and Android lead with manual token entry instead.
+const hasLocalClient = hasLocalDiscordClient()
+// The token vault (remember-my-token) is a browser-only feature.
 const isWeb = isWebPlatform()
+const manualCopy = manualLoginCopy()
 const emit = defineEmits<{
   navigateToHome: []
 }>()
@@ -58,7 +62,7 @@ async function handleManualLogin() {
 
       <div v-else class="space-y-4">
         <Button
-          v-if="!isWeb"
+          v-if="hasLocalClient"
           @click="handleAutoDetect"
           :disabled="authStore.loading"
           size="lg"
@@ -69,8 +73,9 @@ async function handleManualLogin() {
         </Button>
 
         <AdvancedDisclosure
-          :title="isWeb ? t('auth.manual_login_title') : t('settings.advanced_login_method')"
-          :description="isWeb ? t('auth.manual_login_desc') : t('settings.advanced_login_desc')"
+          :title="t(manualCopy.titleKey)"
+          :description="t(manualCopy.descKey)"
+          :default-open="!hasLocalClient"
           tone="warning"
         >
           <div class="space-y-2">

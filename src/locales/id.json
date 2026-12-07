@@ -21,6 +21,7 @@
     "enter_token": "Masukkan Discord Token Anda",
     "manual_login_title": "Masuk dengan token Discord kamu",
     "manual_login_desc": "Tempel token Discord kamu. Token tetap di browser ini dan hanya dikirim ke Discord.",
+    "manual_login_desc_native": "Tempel token Discord kamu. Token tetap di perangkat ini dan hanya dikirim ke Discord.",
     "vault_unlock_title": "Buka akun tersimpan kamu",
     "vault_unlock_desc": "Masukkan frasa sandi yang kamu pilih untuk mendekripsi token yang disimpan di perangkat ini.",
     "vault_passphrase_placeholder": "Frasa sandi",

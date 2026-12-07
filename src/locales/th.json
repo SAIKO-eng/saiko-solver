@@ -21,6 +21,7 @@
     "enter_token": "ป้อน Discord Token ของคุณ",
     "manual_login_title": "เข้าสู่ระบบด้วยโทเค็น Discord ของคุณ",
     "manual_login_desc": "วางโทเค็น Discord ของคุณ โทเค็นจะอยู่ในเบราว์เซอร์นี้และส่งไปยัง Discord เท่านั้น",
+    "manual_login_desc_native": "วางโทเค็น Discord ของคุณ โทเค็นจะอยู่บนอุปกรณ์นี้และส่งไปยัง Discord เท่านั้น",
     "vault_unlock_title": "ปลดล็อกบัญชีที่บันทึกไว้",
     "vault_unlock_desc": "กรอกรหัสผ่านที่คุณเลือกเพื่อถอดรหัสโทเค็นที่บันทึกไว้ในอุปกรณ์นี้",
     "vault_passphrase_placeholder": "รหัสผ่าน",

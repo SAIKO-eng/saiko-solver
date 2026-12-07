@@ -21,6 +21,7 @@
     "enter_token": "Wpisz swój Discord Token",
     "manual_login_title": "Zaloguj się za pomocą tokenu Discord",
     "manual_login_desc": "Wklej swój token Discord. Pozostaje w tej przeglądarce i jest wysyłany wyłącznie do Discorda.",
+    "manual_login_desc_native": "Wklej swój token Discord. Pozostaje na tym urządzeniu i jest wysyłany wyłącznie do Discorda.",
     "vault_unlock_title": "Odblokuj zapisane konto",
     "vault_unlock_desc": "Wpisz hasło, które wybrałeś do odszyfrowania tokenu zapisanego na tym urządzeniu.",
     "vault_passphrase_placeholder": "Hasło",

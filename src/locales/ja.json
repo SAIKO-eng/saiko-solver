@@ -21,6 +21,7 @@
     "enter_token": "Discord トークンを入力",
     "manual_login_title": "Discordトークンでログイン",
     "manual_login_desc": "Discordトークンを貼り付けてください。トークンはこのブラウザ内に留まり、Discord以外には送信されません。",
+    "manual_login_desc_native": "Discordトークンを貼り付けてください。トークンはこのデバイスに留まり、Discord以外には送信されません。",
     "vault_unlock_title": "保存したアカウントをロック解除",
     "vault_unlock_desc": "このデバイスに保存されたトークンを復号するために選んだパスフレーズを入力してください。",
     "vault_passphrase_placeholder": "パスフレーズ",

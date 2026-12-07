@@ -21,6 +21,7 @@
     "enter_token": "Introduce tu token de Discord",
     "manual_login_title": "Inicia sesión con tu token de Discord",
     "manual_login_desc": "Pega tu token de Discord. Permanece en este navegador y solo se envía a Discord.",
+    "manual_login_desc_native": "Pega tu token de Discord. Permanece en este dispositivo y solo se envía a Discord.",
     "vault_unlock_title": "Desbloquea tu cuenta guardada",
     "vault_unlock_desc": "Introduce la contraseña que elegiste para descifrar el token guardado en este dispositivo.",
     "vault_passphrase_placeholder": "Contraseña",
