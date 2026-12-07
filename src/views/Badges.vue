@@ -7,6 +7,8 @@ import SciencePlaytimePanel from '@/components/SciencePlaytimePanel.vue'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { navigateToTab } from '@/utils/navigate'
+import { asset } from '@/utils/asset'
+import { isWebPlatform } from '@/utils/platform'
 import {
   ACCOUNT_AGE_TIERS,
   BADGE_CATALOG,
@@ -22,6 +24,10 @@ import {
 } from '@/utils/badgeCatalog'
 
 const { t, locale } = useI18n()
+
+// The simulator and the science spoofer both drive local processes, so neither
+// exists in the browser build.
+const isWeb = isWebPlatform()
 
 const overview = ref<BadgeOverview | null>(null)
 const loading = ref(true)
@@ -200,7 +206,7 @@ onMounted(load)
               :class="earned.has(badge.id) ? '' : 'opacity-45'"
             >
               <img
-                :src="badge.asset"
+                :src="asset(badge.asset)"
                 :alt="badge.name"
                 class="h-10 w-10 shrink-0 object-contain"
                 loading="lazy"
@@ -232,7 +238,7 @@ onMounted(load)
                 >
                   <img
                     v-if="currentTier"
-                    :src="currentTier.asset"
+                    :src="asset(currentTier.asset)"
                     :alt="currentTier.name"
                     class="h-full w-full object-contain"
                   />
@@ -284,7 +290,7 @@ onMounted(load)
                     : 'opacity-40'
                 "
               >
-                <img :src="tier.asset" :alt="tier.name" class="h-4 w-4 object-contain" />
+                <img :src="asset(tier.asset)" :alt="tier.name" class="h-4 w-4 object-contain" />
                 <span>{{ tier.name }}</span>
               </div>
             </div>
@@ -299,7 +305,7 @@ onMounted(load)
                 >
                   <img
                     v-if="gameTimeTier"
-                    :src="gameTimeTier.asset"
+                    :src="asset(gameTimeTier.asset)"
                     :alt="gameTimeTier.name"
                     class="h-full w-full object-contain"
                   />
@@ -350,12 +356,12 @@ onMounted(load)
                     : 'opacity-40'
                 "
               >
-                <img :src="tier.asset" :alt="tier.name" class="h-4 w-4 object-contain" />
+                <img :src="asset(tier.asset)" :alt="tier.name" class="h-4 w-4 object-contain" />
                 <span>{{ tier.name }}</span>
               </div>
             </div>
 
-            <div class="mt-4 border-t border-border/60 pt-3">
+            <div v-if="!isWeb" class="mt-4 border-t border-border/60 pt-3">
               <Button variant="secondary" size="sm" @click="navigateToTab('game')">
                 <Gamepad2 class="mr-2 h-4 w-4" />
                 {{ t('badges.open_simulator') }}
@@ -375,7 +381,7 @@ onMounted(load)
                 >
                   <img
                     v-if="gameVarietyTier"
-                    :src="gameVarietyTier.asset"
+                    :src="asset(gameVarietyTier.asset)"
                     :alt="gameVarietyTier.name"
                     class="h-full w-full object-contain"
                   />
@@ -426,12 +432,12 @@ onMounted(load)
                     : 'opacity-40'
                 "
               >
-                <img :src="tier.asset" :alt="tier.name" class="h-4 w-4 object-contain" />
+                <img :src="asset(tier.asset)" :alt="tier.name" class="h-4 w-4 object-contain" />
                 <span>{{ tier.name }}</span>
               </div>
             </div>
 
-            <div class="mt-4 border-t border-border/60 pt-3">
+            <div v-if="!isWeb" class="mt-4 border-t border-border/60 pt-3">
               <Button variant="secondary" size="sm" @click="navigateToTab('game')">
                 <Gamepad2 class="mr-2 h-4 w-4" />
                 {{ t('badges.open_simulator') }}
@@ -462,7 +468,7 @@ onMounted(load)
                 :key="tier.level"
                 class="flex items-center gap-1.5 rounded-full border border-border/60 px-2 py-1 text-xs"
               >
-                <img :src="tier.asset" :alt="tier.name" class="h-4 w-4 object-contain" />
+                <img :src="asset(tier.asset)" :alt="tier.name" class="h-4 w-4 object-contain" />
                 <span>{{ tier.name }}</span>
               </div>
             </div>
@@ -479,7 +485,7 @@ onMounted(load)
                 :key="tier.level"
                 class="flex items-center gap-1.5 rounded-full border border-border/60 px-2 py-1 text-xs"
               >
-                <img :src="tier.asset" :alt="tier.name" class="h-4 w-4 object-contain" />
+                <img :src="asset(tier.asset)" :alt="tier.name" class="h-4 w-4 object-contain" />
                 <span>{{ tier.name }}</span>
               </div>
             </div>
@@ -494,6 +500,6 @@ onMounted(load)
       </p>
     </template>
 
-    <SciencePlaytimePanel />
+    <SciencePlaytimePanel v-if="!isWeb" />
   </div>
 </template>

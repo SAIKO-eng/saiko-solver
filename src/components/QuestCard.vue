@@ -3,6 +3,7 @@ import { computed, ref, watch, onUnmounted } from 'vue'
 import type { Quest } from '@/api/tauri'
 import { useQuestsStore } from '@/stores/quests'
 import { useAuthStore } from '@/stores/auth'
+import { asset } from '@/utils/asset'
 import QuestDeveloperDetails from '@/components/QuestDeveloperDetails.vue'
 import QuestTaskBadges from '@/components/QuestTaskBadges.vue'
 import {
@@ -319,7 +320,7 @@ const activeTimeText = computed(() => {
               />
               <img
                 v-else-if="reward.icon === 'orbs'"
-                src="/icons/orbs.png"
+                :src="asset('/icons/orbs.png')"
                 :alt="reward.name"
                 class="h-7 w-7 object-contain"
               />
@@ -424,7 +425,7 @@ const activeTimeText = computed(() => {
           <!-- Orbs reward -->
           <img 
             v-else-if="reward.icon === 'orbs'"
-            src="/icons/orbs.png"
+            :src="asset('/icons/orbs.png')"
             :alt="reward.name"
             class="w-14 h-14 object-contain rounded-md flex-shrink-0"
           />

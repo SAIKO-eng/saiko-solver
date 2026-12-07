@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
+import { asset } from '@/utils/asset'
 
 export interface ReleaseInfo {
     tag_name: string
@@ -55,7 +56,7 @@ export const useVersionStore = defineStore('version', () => {
 
     async function loadCurrentVersion() {
         try {
-            const res = await fetch('/version.txt')
+            const res = await fetch(asset('/version.txt'))
             if (res.ok) {
                 const text = await res.text()
                 if (text) {

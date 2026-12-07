@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n'
 import { Button } from '@/components/ui/button'
 import { RotateCw } from 'lucide-vue-next'
 import { cn } from '@/lib/utils'
+import { asset } from '@/utils/asset'
 
 const { t, locale } = useI18n()
 const authStore = useAuthStore()
@@ -76,7 +77,7 @@ const compactClaimText = computed(() => {
   >
     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-background/65 shadow-sm">
       <img
-        :src="showOrbs ? '/icons/orbs.png' : '/icons/nitro.svg'"
+        :src="showOrbs ? asset('/icons/orbs.png') : asset('/icons/nitro.svg')"
         alt=""
         class="h-5 w-5 object-contain"
         aria-hidden="true"
@@ -111,7 +112,7 @@ const compactClaimText = computed(() => {
       >
         <img
           v-if="showOrbs"
-          src="/icons/nitro.svg"
+          :src="asset('/icons/nitro.svg')"
           alt=""
           class="h-3 w-3 shrink-0 object-contain"
           aria-hidden="true"

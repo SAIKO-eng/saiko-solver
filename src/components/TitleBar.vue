@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { Minus, Square, X, Copy } from 'lucide-vue-next'
 import { useVersionStore } from '@/stores/version'
+import { asset } from '@/utils/asset'
 
 const appWindow = getCurrentWindow()
 const versionStore = useVersionStore()
@@ -55,7 +56,7 @@ async function handleDragStart(e: MouseEvent) {
       class="flex-1 flex items-center gap-2 px-3 h-full cursor-default"
       @mousedown="handleDragStart"
     >
-        <img src="/icons/logo.png" alt="logo" class="w-4 h-4 pointer-events-none" />
+        <img :src="asset('/icons/logo.png')" alt="logo" class="w-4 h-4 pointer-events-none" />
         <span class="text-xs font-medium text-muted-foreground pointer-events-none">
           SAIKO SOLVER <span class="opacity-70 ml-1">v{{ versionStore.currentVersion }}</span>
         </span>

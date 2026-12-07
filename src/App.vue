@@ -8,6 +8,7 @@ import Debug from './views/Debug.vue'
 import TitleBar from './components/TitleBar.vue'
 import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/stores/auth'
+import { asset } from '@/utils/asset'
 import { useGameIdleStore } from '@/stores/gameIdle'
 import { useVersionStore } from '@/stores/version'
 import { useI18n } from 'vue-i18n'
@@ -21,7 +22,7 @@ import LoginPanel from './components/auth/LoginPanel.vue'
 import { persistSettingsSection } from '@/composables/useSettingsNavigation'
 import { supportedLocales } from '@/locales/meta'
 import { isDebugModeEnabled } from '@/utils/debugMode'
-import { isMobilePlatform } from '@/utils/platform'
+import { isMobilePlatform, isWebPlatform } from '@/utils/platform'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,6 +36,9 @@ const currentTab = ref<AppTab>('home')
 // APIs (startDragging, minimize, onCloseRequested) that Android does not
 // implement, so neither is mounted on mobile.
 const isMobile = isMobilePlatform()
+// The browser build ships without the game simulator and the desktop-only
+// settings sections, so navigation must not be able to land on them.
+const isWeb = isWebPlatform()
 const authStore = useAuthStore()
 const gameIdleStore = useGameIdleStore()
 const authTransitioning = ref(false)
@@ -148,7 +152,8 @@ onUnmounted(() => {
 function handleAppNavigate(e: Event) {
   const tab = (e as CustomEvent<string>).detail
   if (tab === 'home' || tab === 'game' || tab === 'badges' || tab === 'settings' || tab === 'debug') {
-    currentTab.value = tab
+    // The simulator tab does not exist in the browser build.
+    currentTab.value = tab === 'game' && isWeb ? 'home' : tab
   }
 }
 
@@ -160,6 +165,8 @@ function handleDebugDisabled() {
 }
 
 function openSettingsSection(section: 'discord_integration' | 'quest_behavior' | 'advanced' | 'account') {
+  // Those sections need a local Discord client, so they do not exist on the web.
+  if (isWeb && (section === 'discord_integration' || section === 'advanced')) return
   persistSettingsSection(section)
   currentTab.value = 'settings'
 }
@@ -208,7 +215,7 @@ watch(
             <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
               <div class="app-brand-lockup flex min-w-0 items-center gap-3 px-1">
                 <img
-                  src="/icons/logo.png"
+                  :src="asset('/icons/logo.png')"
                   :alt="t('general.title')"
                   class="h-10 w-10 shrink-0"
                 />

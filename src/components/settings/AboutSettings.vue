@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { AlertTriangle, CheckCircle2, ExternalLink, Info, Link2, XCircle } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { open } from '@tauri-apps/plugin-shell'
+import { asset } from '@/utils/asset'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -145,7 +146,7 @@ function removeBubble(id: number) {
             <img
               v-for="bubble in logoBubbles"
               :key="bubble.id"
-              src="/icons/logo.png"
+              :src="asset('/icons/logo.png')"
               alt=""
               class="logo-bubble pointer-events-none absolute bottom-0 left-1/2 z-50 -ml-4 h-8 w-8"
               :style="bubble.style"
@@ -179,8 +180,8 @@ function removeBubble(id: number) {
           class="flex items-center justify-between rounded-lg border bg-muted/30 px-3 py-2 transition-colors hover:bg-muted/60"
         >
           <span class="flex min-w-0 items-center gap-2">
-            <img src="/icons/github-mark.svg" alt="GitHub" class="h-5 w-5 shrink-0 dark:hidden" />
-            <img src="/icons/github-mark-white.svg" alt="GitHub" class="hidden h-5 w-5 shrink-0 dark:block" />
+            <img :src="asset('/icons/github-mark.svg')" alt="GitHub" class="h-5 w-5 shrink-0 dark:hidden" />
+            <img :src="asset('/icons/github-mark-white.svg')" alt="GitHub" class="hidden h-5 w-5 shrink-0 dark:block" />
             <span class="truncate text-primary">SAIKO-eng/saiko-solver</span>
           </span>
           <ExternalLink class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -237,8 +238,8 @@ function removeBubble(id: number) {
             <li>
               <a href="#" @click.prevent="openExternal('https://github.com/markterence/discord-quest-completer')" class="flex items-center justify-between rounded-lg border bg-card px-3 py-2 text-sm transition-colors hover:bg-muted/50">
                 <span class="flex min-w-0 items-center gap-2">
-                  <img src="/icons/github-mark.svg" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
-                  <img src="/icons/github-mark-white.svg" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
+                  <img :src="asset('/icons/github-mark.svg')" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
+                  <img :src="asset('/icons/github-mark-white.svg')" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
                   <span class="truncate">markterence/discord-quest-completer</span>
                 </span>
                 <ExternalLink class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -247,8 +248,8 @@ function removeBubble(id: number) {
             <li>
               <a href="#" @click.prevent="openExternal('https://github.com/power0matin/discord-quest-auto-completer')" class="flex items-center justify-between rounded-lg border bg-card px-3 py-2 text-sm transition-colors hover:bg-muted/50">
                 <span class="flex min-w-0 items-center gap-2">
-                  <img src="/icons/github-mark.svg" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
-                  <img src="/icons/github-mark-white.svg" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
+                  <img :src="asset('/icons/github-mark.svg')" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
+                  <img :src="asset('/icons/github-mark-white.svg')" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
                   <span class="truncate">power0matin/discord-quest-auto-completer</span>
                 </span>
                 <ExternalLink class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -257,8 +258,8 @@ function removeBubble(id: number) {
             <li>
               <a href="#" @click.prevent="openExternal('https://github.com/taisrisk/Discord-Quest-Helper')" class="flex items-center justify-between rounded-lg border bg-card px-3 py-2 text-sm transition-colors hover:bg-muted/50">
                 <span class="flex min-w-0 items-center gap-2">
-                  <img src="/icons/github-mark.svg" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
-                  <img src="/icons/github-mark-white.svg" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
+                  <img :src="asset('/icons/github-mark.svg')" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
+                  <img :src="asset('/icons/github-mark-white.svg')" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
                   <span class="truncate">taisrisk/Discord-Quest-Helper</span>
                 </span>
                 <ExternalLink class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -267,8 +268,8 @@ function removeBubble(id: number) {
             <li>
               <a href="#" @click.prevent="openExternal('https://gist.github.com/aamiaa/204cd9d42013ded9faf646fae7f89fbb')" class="flex items-center justify-between rounded-lg border bg-card px-3 py-2 text-sm transition-colors hover:bg-muted/50">
                 <span class="flex min-w-0 items-center gap-2">
-                  <img src="/icons/github-mark.svg" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
-                  <img src="/icons/github-mark-white.svg" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
+                  <img :src="asset('/icons/github-mark.svg')" alt="GitHub" class="h-4 w-4 shrink-0 dark:hidden" />
+                  <img :src="asset('/icons/github-mark-white.svg')" alt="GitHub" class="hidden h-4 w-4 shrink-0 dark:block" />
                   <span class="truncate">aamiaa/CompleteDiscordQuest.md</span>
                 </span>
                 <ExternalLink class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -277,7 +278,7 @@ function removeBubble(id: number) {
             <li>
               <a href="#" @click.prevent="openExternal('https://docs.discord.food/')" class="flex items-center justify-between rounded-lg border bg-card px-3 py-2 text-sm transition-colors hover:bg-muted/50">
                 <span class="flex min-w-0 items-center gap-2">
-                  <img src="/icons/discord-food-docs.png" alt="docs.discord.food" class="h-4 w-4 shrink-0 rounded-sm" />
+                  <img :src="asset('/icons/discord-food-docs.png')" alt="docs.discord.food" class="h-4 w-4 shrink-0 rounded-sm" />
                   <span class="truncate">docs.discord.food</span>
                 </span>
                 <ExternalLink class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />

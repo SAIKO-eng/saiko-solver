@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { asset } from '@/utils/asset'
+import { isWebPlatform } from '@/utils/platform'
+import {
+  deleteSavedToken,
+  hasSavedToken,
+  minPassphraseLength,
+  saveToken,
+  unlockVault,
+} from '@/utils/tokenVault'
 import {
   AlertCircle,
   AppWindow,
@@ -67,8 +76,17 @@ const authStore = useAuthStore()
 const questsStore = useQuestsStore()
 const clients = useDesktopClientState()
 
-const manualExpanded = ref(false)
+/** The browser build has no local Discord client, so only token entry applies. */
+const isWeb = isWebPlatform()
+const minPassphrase = minPassphraseLength()
+
+const manualExpanded = ref(isWeb && !hasSavedToken())
 const manualTokenInput = ref('')
+const rememberToken = ref(false)
+const savePassphrase = ref('')
+const vaultAvailable = ref(isWeb && hasSavedToken())
+const vaultPassphrase = ref('')
+const vaultUnlockFailed = ref(false)
 const selectedAccountId = ref<string | null>(null)
 const activeMethod = ref<LoginMethod | null>(null)
 const progress = ref<{
@@ -97,6 +115,15 @@ const showAutoDetect = computed(() => {
   const level = questsStore.platformCapabilities?.tokenAutoDetection
   return level !== 'manual_only' && level !== 'unavailable'
 })
+
+/** The CDP card needs a local Discord client, which the browser build lacks. */
+const showCdpCard = computed(() => !isWeb)
+const showLoginMethods = computed(() => showAutoDetect.value || showCdpCard.value)
+
+/** The manual form is only valid when the remembered passphrase is long enough. */
+const manualFormValid = computed(() => (
+  !rememberToken.value || savePassphrase.value.length >= minPassphrase
+))
 
 const busy = computed(() => (
   activeMethod.value !== null
@@ -345,7 +372,7 @@ async function resetDetectedAccounts() {
 }
 
 async function handleManualLogin() {
-  if (!manualTokenInput.value || !begin('manual')) return
+  if (!manualTokenInput.value || !manualFormValid.value || !begin('manual')) return
   const token = manualTokenInput.value
   setProgress('manual', 'running', 'auth.progress.validating_token')
   try {
@@ -355,11 +382,64 @@ async function handleManualLogin() {
     )
     if (!succeeded) {
       setProgress('manual', 'error', 'auth.progress.failed', undefined, authStore.error ?? undefined)
+      return
     }
+    await persistRememberedToken(token)
   } finally {
     manualTokenInput.value = ''
+    rememberToken.value = false
+    savePassphrase.value = ''
     finish()
   }
+}
+
+/**
+ * Best-effort persistence. The login has already succeeded at this point, so a
+ * storage failure must not be reported as a login failure — the user simply
+ * types the token again next time.
+ */
+async function persistRememberedToken(token: string) {
+  if (!isWeb || !rememberToken.value) return
+  try {
+    await saveToken(token, savePassphrase.value)
+    vaultAvailable.value = true
+  } catch (error) {
+    console.warn('Could not save the token to the vault:', error)
+  }
+}
+
+async function handleVaultUnlock() {
+  if (busy.value || !vaultPassphrase.value || !begin('manual')) return
+  const passphrase = vaultPassphrase.value
+  vaultUnlockFailed.value = false
+  setProgress('manual', 'running', 'auth.progress.validating_token')
+  try {
+    const token = await unlockVault(passphrase)
+    if (!token) {
+      vaultUnlockFailed.value = true
+      setProgress('manual', 'error', 'auth.vault_unlock_failed')
+      return
+    }
+    const succeeded = await authStore.loginWithToken(
+      token,
+      event => handleBackendProgress('manual', event),
+    )
+    if (!succeeded) {
+      setProgress('manual', 'error', 'auth.progress.failed', undefined, authStore.error ?? undefined)
+    }
+  } finally {
+    vaultPassphrase.value = ''
+    finish()
+  }
+}
+
+function handleForgetVault() {
+  if (busy.value) return
+  deleteSavedToken()
+  vaultAvailable.value = false
+  vaultUnlockFailed.value = false
+  vaultPassphrase.value = ''
+  manualExpanded.value = true
 }
 
 async function finishCdpLogin() {
@@ -600,6 +680,8 @@ function handleVisibilityChange() {
 }
 
 onMounted(() => {
+  // The browser build has no local Discord client to poll for.
+  if (isWeb) return
   pollCdpIfNeeded()
   void refreshDesktopClients()
   void clients.migrateLegacySelection(questsStore.cdpPort, questsStore.desktopClient)
@@ -630,7 +712,7 @@ watch(() => questsStore.cdpPort, () => {
 
     <div class="login-brand-stage flex justify-center py-2 sm:py-4">
       <div class="flex items-center gap-3 sm:gap-4">
-        <img src="/icons/logo.png" :alt="t('general.title')" class="h-12 w-12 select-none sm:h-14 sm:w-14" />
+        <img :src="asset('/icons/logo.png')" :alt="t('general.title')" class="h-12 w-12 select-none sm:h-14 sm:w-14" />
         <div>
           <h2 id="login-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">
             {{ t('general.welcome') }}
@@ -694,7 +776,50 @@ watch(() => questsStore.cdpPort, () => {
       </template>
 
       <template v-else>
-        <div class="login-methods">
+        <article v-if="vaultAvailable" class="login-method border-b px-5 py-5 sm:px-6 sm:py-6">
+          <div class="login-method-copy flex min-w-0 items-start gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
+              <KeyRound class="h-5 w-5" />
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-semibold">{{ t('auth.vault_unlock_title') }}</h3>
+              <p class="mt-1 max-w-md text-sm leading-5 text-muted-foreground">
+                {{ t('auth.vault_unlock_desc') }}
+              </p>
+              <p v-if="vaultUnlockFailed" class="mt-2 text-xs font-medium text-destructive">
+                {{ t('auth.vault_unlock_failed') }}
+              </p>
+            </div>
+          </div>
+          <form class="login-method-action space-y-2" @submit.prevent="handleVaultUnlock">
+            <Input
+              v-model="vaultPassphrase"
+              type="password"
+              autocomplete="current-password"
+              :placeholder="t('auth.vault_passphrase_placeholder')"
+              :disabled="busy"
+            />
+            <Button
+              type="submit"
+              class="login-method-button gap-2"
+              :disabled="!vaultPassphrase || busy"
+            >
+              {{ t('auth.vault_unlock') }}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              class="w-full text-muted-foreground"
+              :disabled="busy"
+              @click="handleForgetVault"
+            >
+              {{ t('auth.vault_forget') }}
+            </Button>
+          </form>
+        </article>
+
+        <div v-if="showLoginMethods" class="login-methods">
           <article v-if="showAutoDetect" class="login-method bg-primary/[0.045] px-5 py-5 sm:px-6 sm:py-6">
             <div class="login-method-copy flex min-w-0 items-start gap-4">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
@@ -713,7 +838,7 @@ watch(() => questsStore.cdpPort, () => {
             </div>
           </article>
 
-          <article :class="['login-method px-5 py-5 sm:px-6', showAutoDetect && 'border-t']">
+          <article v-if="showCdpCard" :class="['login-method px-5 py-5 sm:px-6', showAutoDetect && 'border-t']">
             <div class="login-method-copy flex min-w-0 items-start gap-4">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <RadioTower class="h-5 w-5" />
@@ -745,7 +870,7 @@ watch(() => questsStore.cdpPort, () => {
           </article>
         </div>
 
-        <article :class="['border-t px-5 py-5 transition-colors duration-300 sm:px-6', manualExpanded && 'bg-muted/20']">
+        <article :class="['px-5 py-5 transition-colors duration-300 sm:px-6', showLoginMethods && 'border-t', manualExpanded && 'bg-muted/20']">
           <button
             type="button"
             class="flex w-full items-center justify-between gap-4 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -759,8 +884,10 @@ watch(() => questsStore.cdpPort, () => {
                 <KeyRound class="h-5 w-5" />
               </span>
               <span class="min-w-0">
-                <span class="block font-semibold">{{ t('settings.advanced_login_method') }}</span>
-                <span class="mt-1 block max-w-md text-sm leading-5 text-muted-foreground">{{ t('settings.advanced_login_desc') }}</span>
+                <span class="block font-semibold">{{ isWeb ? t('auth.manual_login_title') : t('settings.advanced_login_method') }}</span>
+                <span class="mt-1 block max-w-md text-sm leading-5 text-muted-foreground">
+                  {{ isWeb ? t('auth.manual_login_desc') : t('settings.advanced_login_desc') }}
+                </span>
               </span>
             </span>
             <ChevronDown
@@ -781,12 +908,39 @@ watch(() => questsStore.cdpPort, () => {
                       class="flex-1"
                       :disabled="busy"
                     />
-                    <Button type="submit" class="gap-2 sm:min-w-24" :disabled="!manualTokenInput || busy">
+                    <Button type="submit" class="gap-2 sm:min-w-24" :disabled="!manualTokenInput || busy || !manualFormValid">
                       <Loader2 v-if="activeMethod === 'manual'" class="h-4 w-4 animate-spin" />
                       {{ t('auth.login') }}
                     </Button>
                   </div>
-                  <p class="text-xs leading-5 text-muted-foreground">{{ t('settings.token_storage_note') }}</p>
+
+                  <label v-if="isWeb" class="group flex w-fit cursor-pointer items-center gap-2.5">
+                    <input
+                      v-model="rememberToken"
+                      type="checkbox"
+                      class="peer sr-only"
+                      :disabled="busy"
+                    />
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] border border-muted-foreground/35 bg-background text-transparent transition-all duration-200 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 peer-focus-visible:ring-offset-2">
+                      <Check class="h-3.5 w-3.5" :stroke-width="3" aria-hidden="true" />
+                    </span>
+                    <span class="text-sm text-muted-foreground">{{ t('auth.vault_remember') }}</span>
+                  </label>
+
+                  <div v-if="isWeb && rememberToken" class="space-y-1">
+                    <Input
+                      v-model="savePassphrase"
+                      type="password"
+                      autocomplete="new-password"
+                      :placeholder="t('auth.vault_passphrase_placeholder')"
+                      :disabled="busy"
+                    />
+                    <p class="text-xs leading-5 text-muted-foreground">
+                      {{ t('auth.vault_passphrase_note', { min: minPassphrase }) }}
+                    </p>
+                  </div>
+
+                  <p v-if="!isWeb" class="text-xs leading-5 text-muted-foreground">{{ t('settings.token_storage_note') }}</p>
                 </form>
               </div>
             </div>

@@ -3,7 +3,10 @@ import { computed } from 'vue'
 import type { Component } from 'vue'
 import { Gamepad2, Info, Palette, SlidersHorizontal, Stethoscope, User, Wifi } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
-import type { SettingsSection } from '@/composables/useSettingsNavigation'
+import {
+  availableSettingsSections,
+  type SettingsSection,
+} from '@/composables/useSettingsNavigation'
 import { cn } from '@/lib/utils'
 
 const { t } = useI18n()
@@ -16,15 +19,31 @@ const emit = defineEmits<{
   'update:selected': [section: SettingsSection]
 }>()
 
-const sections = computed<Array<{ key: SettingsSection, label: string, icon: Component }>>(() => [
-  { key: 'account', label: t('settings.nav_account'), icon: User },
-  { key: 'quest_behavior', label: t('settings.nav_quest_behavior'), icon: Gamepad2 },
-  { key: 'discord_integration', label: t('settings.nav_discord_integration'), icon: Wifi },
-  { key: 'appearance', label: t('settings.nav_appearance'), icon: Palette },
-  { key: 'diagnostics', label: t('settings.nav_diagnostics'), icon: Stethoscope },
-  { key: 'advanced', label: t('settings.nav_advanced'), icon: SlidersHorizontal },
-  { key: 'about', label: t('settings.nav_about'), icon: Info },
-])
+const icons: Record<SettingsSection, Component> = {
+  account: User,
+  quest_behavior: Gamepad2,
+  discord_integration: Wifi,
+  appearance: Palette,
+  diagnostics: Stethoscope,
+  advanced: SlidersHorizontal,
+  about: Info,
+}
+
+const labelKeys: Record<SettingsSection, string> = {
+  account: 'settings.nav_account',
+  quest_behavior: 'settings.nav_quest_behavior',
+  discord_integration: 'settings.nav_discord_integration',
+  appearance: 'settings.nav_appearance',
+  diagnostics: 'settings.nav_diagnostics',
+  advanced: 'settings.nav_advanced',
+  about: 'settings.nav_about',
+}
+
+const sections = computed(() => availableSettingsSections().map(key => ({
+  key,
+  label: t(labelKeys[key]),
+  icon: icons[key],
+})))
 
 function handleSelect(event: Event) {
   emit('update:selected', (event.target as HTMLSelectElement).value as SettingsSection)

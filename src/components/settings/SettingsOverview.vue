@@ -8,6 +8,8 @@ import { useAuthStore } from '@/stores/auth'
 import { useQuestsStore } from '@/stores/quests'
 import { useVersionStore } from '@/stores/version'
 import type { SettingsSection } from '@/composables/useSettingsNavigation'
+import { availableSettingsSections } from '@/composables/useSettingsNavigation'
+import { isWebPlatform } from '@/utils/platform'
 import { cn } from '@/lib/utils'
 import SettingsStatusPanel from './SettingsStatusPanel.vue'
 import { settingToneClass, type SettingsTone } from './settingTones'
@@ -21,43 +23,55 @@ const emit = defineEmits<{
   selectSection: [section: SettingsSection]
 }>()
 
-const cards = computed(() => [
-  {
-    label: t('settings.overview_account'),
-    value: authStore.user ? `@${authStore.user.username}` : t('settings.overview_not_connected'),
-    ok: !!authStore.user,
-    icon: User,
-    tone: 'success' as SettingsTone,
-  },
-  {
-    label: t('settings.overview_mode'),
-    value: questsStore.gameQuestMode === 'cdp' ? t('settings.game_mode_cdp') : t('settings.game_mode_simulate'),
-    ok: questsStore.gameQuestMode !== 'cdp' || questsStore.cdpAvailable,
-    icon: Gamepad2,
-    tone: 'violet' as SettingsTone,
-  },
-  {
-    label: t('settings.overview_discord_client'),
-    value: questsStore.cdpAvailable ? t('settings.cdp_connected') : t('settings.cdp_disconnected_short'),
-    ok: questsStore.cdpAvailable,
-    icon: questsStore.cdpAvailable ? Wifi : WifiOff,
-    tone: 'info' as SettingsTone,
-  },
-  {
-    label: t('settings.overview_version'),
-    value: `v${versionStore.currentVersion}`,
-    ok: !versionStore.hasUpdate,
-    icon: CheckCircle2,
-    tone: 'primary' as SettingsTone,
-    badge: versionStore.isChecking
-      ? t('settings.version_checking')
-      : versionStore.isPreRelease
-        ? t('settings.version_prerelease')
-        : versionStore.hasUpdate
-          ? t('version.update_available')
-          : t('settings.version_latest'),
-  },
-])
+const cards = computed(() => {
+  const all = [
+    {
+      key: 'account',
+      label: t('settings.overview_account'),
+      value: authStore.user ? `@${authStore.user.username}` : t('settings.overview_not_connected'),
+      ok: !!authStore.user,
+      icon: User,
+      tone: 'success' as SettingsTone,
+    },
+    {
+      key: 'mode',
+      label: t('settings.overview_mode'),
+      value: questsStore.gameQuestMode === 'cdp' ? t('settings.game_mode_cdp') : t('settings.game_mode_simulate'),
+      ok: questsStore.gameQuestMode !== 'cdp' || questsStore.cdpAvailable,
+      icon: Gamepad2,
+      tone: 'violet' as SettingsTone,
+    },
+    {
+      key: 'discord_client',
+      label: t('settings.overview_discord_client'),
+      value: questsStore.cdpAvailable ? t('settings.cdp_connected') : t('settings.cdp_disconnected_short'),
+      ok: questsStore.cdpAvailable,
+      icon: questsStore.cdpAvailable ? Wifi : WifiOff,
+      tone: 'info' as SettingsTone,
+    },
+    {
+      key: 'version',
+      label: t('settings.overview_version'),
+      value: `v${versionStore.currentVersion}`,
+      ok: !versionStore.hasUpdate,
+      icon: CheckCircle2,
+      tone: 'primary' as SettingsTone,
+      badge: versionStore.isChecking
+        ? t('settings.version_checking')
+        : versionStore.isPreRelease
+          ? t('settings.version_prerelease')
+          : versionStore.hasUpdate
+            ? t('version.update_available')
+            : t('settings.version_latest'),
+    },
+  ]
+
+  // The browser build has no local client, so the mode and client cards would
+  // only ever report "simulate" and "disconnected".
+  return isWebPlatform()
+    ? all.filter(card => card.key === 'account' || card.key === 'version')
+    : all
+})
 
 const recommendation = computed<{ text: string, action: string, section: SettingsSection } | null>(() => {
   if (!authStore.user) {
@@ -68,7 +82,11 @@ const recommendation = computed<{ text: string, action: string, section: Setting
     }
   }
 
-  if (questsStore.gameQuestMode === 'cdp' && !questsStore.cdpAvailable) {
+  if (
+    questsStore.gameQuestMode === 'cdp'
+    && !questsStore.cdpAvailable
+    && availableSettingsSections().includes('discord_integration')
+  ) {
     return {
       text: t('settings.recommend_integration'),
       action: t('settings.nav_discord_integration'),
