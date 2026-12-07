@@ -1,0 +1,10 @@
+## SAIKO SOLVER 1.0.11
+
+### Added
+- Badge & Science Playtime Spoofer merged into the app: PE32+ executable fingerprints (file path, PID, or manual entry), optional in-memory `cf_clearance` cookie, per-account used-game rotation, and six new science commands (config, cookie, fingerprint, auth refresh, reset games).
+- Science panel moved to the Badges page with duration presets (1m / 1h / 5h / 24h), custom hours, claimed-game statistics, and full Safe Mode integration.
+
+### Fixed
+- Voice connections no longer drop when starting a CDP quest: the warmup step now skips in-app navigation instead of reloading the Discord renderer.
+- "Game not found in Discord's detectable list" now surfaces the real fetch error and retries once instead of failing silently with an empty list.
+- Windows test packages now bundle the correct `saiko-solver` binary.

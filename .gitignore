@@ -53,6 +53,7 @@ saiko-solver-v*.zip
 *.msi
 *.txt
 !public/version.txt
+!public/version-desc.txt
 /release/
 /private-scripts/*
 
