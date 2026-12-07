@@ -181,6 +181,7 @@
   "settings": {
     "title": "Ayarlar",
     "control_center_desc": "Hesabın durumunu, tamamlama davranışını, Discord entegrasyonunu, tanılamayı ve gelişmiş dahili özellikleri tek yerden kontrol edin.",
+    "control_center_desc_web": "Hesap, görev davranışı ve görünüm ayarlarını tek yerden inceleyin.",
     "nav_account": "Hesap",
     "nav_quest_behavior": "Quest Davranış",
     "nav_discord_integration": "Discord Entegrasyon",

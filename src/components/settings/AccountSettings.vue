@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useAuthStore } from '@/stores/auth'
+import { isWebPlatform } from '@/utils/platform'
 import AdvancedDisclosure from './AdvancedDisclosure.vue'
 import SettingsSectionCard from './SettingsSectionCard.vue'
 import SettingsStatusPanel from './SettingsStatusPanel.vue'
@@ -12,6 +13,10 @@ import { settingToneClass } from './settingTones'
 
 const { t } = useI18n()
 const authStore = useAuthStore()
+
+// Automatic token extraction needs Discord's local database, which the browser
+// build cannot read; only manual entry applies there.
+const isWeb = isWebPlatform()
 const emit = defineEmits<{
   navigateToHome: []
 }>()
@@ -53,6 +58,7 @@ async function handleManualLogin() {
 
       <div v-else class="space-y-4">
         <Button
+          v-if="!isWeb"
           @click="handleAutoDetect"
           :disabled="authStore.loading"
           size="lg"
@@ -63,8 +69,8 @@ async function handleManualLogin() {
         </Button>
 
         <AdvancedDisclosure
-          :title="t('settings.advanced_login_method')"
-          :description="t('settings.advanced_login_desc')"
+          :title="isWeb ? t('auth.manual_login_title') : t('settings.advanced_login_method')"
+          :description="isWeb ? t('auth.manual_login_desc') : t('settings.advanced_login_desc')"
           tone="warning"
         >
           <div class="space-y-2">
@@ -99,7 +105,7 @@ async function handleManualLogin() {
                 {{ t('auth.login') }}
               </Button>
             </div>
-            <p class="text-xs text-muted-foreground">{{ t('settings.token_storage_note') }}</p>
+            <p v-if="!isWeb" class="text-xs text-muted-foreground">{{ t('settings.token_storage_note') }}</p>
             <SettingsStatusPanel v-if="authStore.error" tone="danger">
               {{ authStore.error }}
             </SettingsStatusPanel>

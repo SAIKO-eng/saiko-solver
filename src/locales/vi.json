@@ -181,6 +181,7 @@
   "settings": {
     "title": "Cài đặt",
     "control_center_desc": "Kiểm tra tình trạng tài khoản, hành vi hoàn thành, tích hợp Discord, chẩn đoán và nội bộ nâng cao từ một nơi.",
+    "control_center_desc_web": "Kiểm tra cài đặt tài khoản, hành vi nhiệm vụ và giao diện ở một nơi.",
     "nav_account": "Tài khoản",
     "nav_quest_behavior": "Quest Hành vi",
     "nav_discord_integration": "Discord Tích hợp",

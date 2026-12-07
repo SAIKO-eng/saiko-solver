@@ -181,6 +181,7 @@
   "settings": {
     "title": "Ustawienia",
     "control_center_desc": "Sprawdź stan konta, zachowanie podczas kończenia, integrację Discord, diagnostykę i zaawansowane funkcje wewnętrzne w jednym miejscu.",
+    "control_center_desc_web": "Sprawdź tutaj ustawienia konta, zachowania zadań i wyglądu.",
     "nav_account": "Konto",
     "nav_quest_behavior": "Quest Zachowanie",
     "nav_discord_integration": "Discord Integracja",

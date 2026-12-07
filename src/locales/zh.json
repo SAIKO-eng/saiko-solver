@@ -181,6 +181,7 @@
   "settings": {
     "title": "设置",
     "control_center_desc": "在一个地方查看账号状态、任务行为、Discord 集成、诊断与高级内部选项。",
+    "control_center_desc_web": "在一个地方查看账号、任务行为与外观设置。",
     "nav_account": "账号",
     "nav_quest_behavior": "任务行为",
     "nav_discord_integration": "Discord 集成",

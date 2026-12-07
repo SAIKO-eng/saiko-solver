@@ -181,6 +181,7 @@
   "settings": {
     "title": "Paramètres",
     "control_center_desc": "Vérifiez l'état du compte, le comportement d'achèvement, l'intégration de Discord, les diagnostics et les composants internes avancés à partir d'un seul endroit.",
+    "control_center_desc_web": "Consultez ici les paramètres du compte, du comportement des quêtes et de l’apparence.",
     "nav_account": "Compte",
     "nav_quest_behavior": "Quest Comportement",
     "nav_discord_integration": "Discord Intégration",

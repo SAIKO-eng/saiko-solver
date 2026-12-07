@@ -181,6 +181,7 @@
   "settings": {
     "title": "설정",
     "control_center_desc": "계정 상태, 완료 동작, Discord 통합, 진단 및 고급 내부 기능을 한 곳에서 확인하세요.",
+    "control_center_desc_web": "계정, 퀘스트 동작, 모양 설정을 한 곳에서 확인하세요.",
     "nav_account": "계정",
     "nav_quest_behavior": "Quest 동작",
     "nav_discord_integration": "Discord 통합",

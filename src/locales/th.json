@@ -181,6 +181,7 @@
   "settings": {
     "title": "การตั้งค่า",
     "control_center_desc": "ตรวจสอบความสมบูรณ์ของบัญชี พฤติกรรมการเสร็จสมบูรณ์ การบูรณาการ Discord การวินิจฉัย และการทำงานภายในขั้นสูงได้จากที่เดียว",
+    "control_center_desc_web": "ตรวจสอบการตั้งค่าบัญชี พฤติกรรมภารกิจ และรูปแบบได้ในที่เดียว",
     "nav_account": "บัญชี",
     "nav_quest_behavior": "Quest พฤติกรรม",
     "nav_discord_integration": "Discord บูรณาการ",

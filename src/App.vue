@@ -36,8 +36,9 @@ const currentTab = ref<AppTab>('home')
 // APIs (startDragging, minimize, onCloseRequested) that Android does not
 // implement, so neither is mounted on mobile.
 const isMobile = isMobilePlatform()
-// The browser build ships without the game simulator and the desktop-only
-// settings sections, so navigation must not be able to land on them.
+// The browser build ships without the game simulator, the desktop-only
+// settings sections and a native window, so navigation must not be able to
+// land on them.
 const isWeb = isWebPlatform()
 const authStore = useAuthStore()
 const gameIdleStore = useGameIdleStore()
@@ -198,7 +199,7 @@ watch(
 <template>
   <div class="h-screen bg-background text-foreground font-sans flex flex-col overflow-hidden">
     <DiscordCdpExitDialog v-if="!isMobile" />
-    <TitleBar v-if="!isMobile" />
+    <TitleBar v-if="!isMobile && !isWeb" />
     
     <div class="flex-1 overflow-auto">
       <div

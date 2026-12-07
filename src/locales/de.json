@@ -181,6 +181,7 @@
   "settings": {
     "title": "Einstellungen",
     "control_center_desc": "Überprüfen Sie den Kontozustand, das Abschlussverhalten, die Discord-Integration, Diagnosen und erweiterte Interna von einem Ort aus.",
+    "control_center_desc_web": "Prüfe hier Konto, Quest-Verhalten und Darstellungseinstellungen an einem Ort.",
     "nav_account": "Konto",
     "nav_quest_behavior": "Quest Verhalten",
     "nav_discord_integration": "Discord Integration",

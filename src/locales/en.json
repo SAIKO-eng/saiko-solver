@@ -181,6 +181,7 @@
   "settings": {
     "title": "Settings",
     "control_center_desc": "Check account health, completion behavior, Discord integration, diagnostics, and advanced internals from one place.",
+    "control_center_desc_web": "Check your account, quest behavior, and appearance settings in one place.",
     "nav_account": "Account",
     "nav_quest_behavior": "Quest Behavior",
     "nav_discord_integration": "Discord Integration",

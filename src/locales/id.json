@@ -181,6 +181,7 @@
   "settings": {
     "title": "Pengaturan",
     "control_center_desc": "Periksa kesehatan akun, perilaku penyelesaian, integrasi Discord, diagnostik, dan internal tingkat lanjut dari satu tempat.",
+    "control_center_desc_web": "Periksa pengaturan akun, perilaku misi, dan tampilan dalam satu tempat.",
     "nav_account": "Akun",
     "nav_quest_behavior": "Quest Perilaku",
     "nav_discord_integration": "Discord Integrasi",

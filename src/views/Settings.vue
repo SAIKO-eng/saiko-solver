@@ -11,11 +11,15 @@ import SettingsNav from '@/components/settings/SettingsNav.vue'
 import SettingsOverview from '@/components/settings/SettingsOverview.vue'
 import { useSettingsNavigation } from '@/composables/useSettingsNavigation'
 import { useQuestsStore } from '@/stores/quests'
+import { isWebPlatform } from '@/utils/platform'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const questsStore = useQuestsStore()
 const { selectedSection, setSection } = useSettingsNavigation()
+
+// The browser build hides the sections that need a local Discord client.
+const isWeb = isWebPlatform()
 
 const emit = defineEmits<{
   'navigate-to-home': []
@@ -34,7 +38,7 @@ onMounted(() => {
   <div class="settings-view fade-in space-y-6 select-none">
     <div class="space-y-2">
       <h2 class="text-2xl font-bold tracking-tight">{{ t('settings.title') }}</h2>
-      <p class="text-sm text-muted-foreground">{{ t('settings.control_center_desc') }}</p>
+      <p class="text-sm text-muted-foreground">{{ isWeb ? t('settings.control_center_desc_web') : t('settings.control_center_desc') }}</p>
     </div>
 
     <SettingsOverview @select-section="setSection" />

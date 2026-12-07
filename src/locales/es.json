@@ -181,6 +181,7 @@
   "settings": {
     "title": "Configuración",
     "control_center_desc": "Verifique el estado de la cuenta, el comportamiento de finalización, la integración Discord, los diagnósticos y los aspectos internos avanzados desde un solo lugar.",
+    "control_center_desc_web": "Revisa aquí la configuración de cuenta, el comportamiento de las misiones y la apariencia.",
     "nav_account": "Cuenta",
     "nav_quest_behavior": "Quest Comportamiento",
     "nav_discord_integration": "Discord Integración",

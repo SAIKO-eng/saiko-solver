@@ -181,6 +181,7 @@
   "settings": {
     "title": "設定",
     "control_center_desc": "從一處檢查帳戶運行狀況、完成行為、Discord 整合、診斷和高階內部結構。",
+    "control_center_desc_web": "在一處檢視帳號、任務行為與外觀設定。",
     "nav_account": "帳戶",
     "nav_quest_behavior": "Quest 行為",
     "nav_discord_integration": "Discord 整合",

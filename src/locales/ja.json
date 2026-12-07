@@ -181,6 +181,7 @@
   "settings": {
     "title": "設定",
     "control_center_desc": "アカウントの健全性、完了動作、Discord の統合、診断、および高度な内部機能を 1 か所から確認できます。",
+    "control_center_desc_web": "アカウント、クエストの動作、外観の設定を 1 か所から確認できます。",
     "nav_account": "アカウント",
     "nav_quest_behavior": "Quest の動作",
     "nav_discord_integration": "Discord 統合",

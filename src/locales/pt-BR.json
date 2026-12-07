@@ -181,6 +181,7 @@
   "settings": {
     "title": "Configurações",
     "control_center_desc": "Verifique a integridade da conta, comportamento de conclusão, integração Discord, diagnósticos e detalhes internos avançados em um só lugar.",
+    "control_center_desc_web": "Verifique aqui as configurações de conta, comportamento das missões e aparência.",
     "nav_account": "Conta",
     "nav_quest_behavior": "Quest Comportamento",
     "nav_discord_integration": "Discord Integração",
